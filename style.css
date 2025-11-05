@@ -1,0 +1,259 @@
+:root {
+  --primary: #0b1a3e;
+  --secondary: #0b1a3e;
+  --dark: #090303;
+  --light: #efefef;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: var(--secondary);
+  color: var(--dark);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* Header */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(22, 19, 19, 0.95);
+  color: var(--light);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+  font-size: 1.5rem;
+  font-weight: bold;
+  gap: 8px;
+  box-shadow: 0 2px 8px rgba(244, 241, 241, 0.15);
+}
+.logo {
+  width: 32px;
+  height: 32px;
+}
+
+/* Hero */
+.hero {
+  min-height: 70vh;
+  background: linear-gradient(rgb(39, 28, 28), rgba(11, 9, 9, 0.45)),
+    url("hero1.jpg") center/cover no-repeat;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: white;
+  padding: 01rem;
+}
+.hero h1 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+.hero p {
+  max-width: 600px;
+  margin-bottom: 1.5rem;
+}
+.hero button {
+  background: var(--primary);
+  color: var(--light);
+  border: none;
+  padding: 0.8rem 1.5rem;
+  border-radius: 30px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+.hero button:hover {
+  background: rgb(224, 231, 224);
+}
+
+/* Cards */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  padding: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.card {
+  background: var(--light);
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  transition: transform 0.3s ease;
+}
+.card:hover {
+  transform: translateY(-5px);
+}
+.card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+.card-content {
+  padding: 1rem;
+}
+.card-content h3 {
+  margin-bottom: 0.5rem;
+  color: var(--primary);
+}
+.card-content p {
+  font-size: 0.95rem;
+  margin-bottom: 1rem;
+}
+.card-content a {
+  background: var(--primary);
+  color: var(--light);
+  padding: 0.6rem 1.3rem;
+  border-radius: 20px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.3s;
+}
+.card-content a:hover {
+  background: #6e8d3a;
+}
+
+/* Floating Ebook Button */
+.ebook-float {
+  position: fixed;
+  right: 15px;
+  top: 40%;
+  background: var(--primary);
+  color: var(--light);
+  padding: 0.7rem 1rem;
+  border-radius: 30px 0 0 30px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: bold;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  z-index: 999;
+  opacity: 0;
+  transition: 0.5s;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.ebook-float.show {
+  opacity: 1;
+}
+
+/* Overlay */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 1001;
+}
+.overlay-content {
+  background: var(--light);
+  padding: 2rem;
+  border-radius: 16px;
+  max-width: 500px;
+  width: 90%;
+  text-align: center;
+  position: relative;
+}
+.overlay-content input {
+  width: 90%;
+  padding: 10px;
+  margin: 10px 0;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+.overlay-content button {
+  padding: 10px 20px;
+  background: var(--primary);
+  color: var(--light);
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+.overlay-content button:hover {
+  background: #0b1a3e;
+}
+.overlay-close {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #333;
+  cursor: pointer;
+}
+.success-message {
+  display: none;
+  color: green;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+/* Footer */
+footer {
+  background: #141415;
+  color: var(--light);
+  text-align: center;
+  padding: 2rem 1rem;
+  font-size: 0.9rem;
+  margin-top: 2rem;
+}
+footer a {
+  color: var(--light);
+  margin: 0 10px;
+  text-decoration: none;
+  font-weight: bold;
+}
+footer a:hover {
+  text-decoration: underline;
+}
+.disclaimer {
+  margin-top: 1rem;
+  font-size: 0.85rem;
+  color: #e0e0e0;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.5;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .hero h1 {
+    font-size: 1.5rem;
+  }
+  .hero p {
+    font-size: 0.9rem;
+  }
+  .ebook-float {
+    top: 30%;
+    right: 5px;
+    padding: 0.5rem 0.8rem;
+  }
+}
+.subheading {
+    margin-top: 1rem;
+    font-size: 0.7rem;
+    color: #efefef;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.5;
+    text-align: center;
+}
